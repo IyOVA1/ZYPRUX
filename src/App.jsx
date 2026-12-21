@@ -3,6 +3,7 @@ import { BrowserRouter, Route, Routes, useNavigate } from 'react-router-dom'
 import { isSupabaseConfigured, supabase } from './lib/supabase'
 import { ThemeProvider } from './context/ThemeContext'
 import { AuthProvider } from './context/AuthContext'
+import DynamicBackground from './components/DynamicBackground'
 import Layout from './components/Layout'
 import Home from './pages/Home'
 import JoinUs from './pages/JoinUs'
@@ -41,43 +42,46 @@ function AppShell() {
   }
 
   return (
-    <Layout
-      settings={settings}
-      categories={categories}
-      links={links}
-      selectedCategory={selectedCategory}
-      onSelectCategory={handleSelectCategory}
-    >
-      <Routes>
-        <Route
-          path="/"
-          element={
-            <Home
-              settings={settings}
-              categories={categories}
-              projects={projects}
-              selectedCategory={selectedCategory}
-              isConfigured={isSupabaseConfigured}
-            />
-          }
-        />
-        <Route
-          path="/explore/:slug"
-          element={
-            <Home
-              settings={settings}
-              categories={categories}
-              projects={projects}
-              selectedCategory={selectedCategory}
-              isConfigured={isSupabaseConfigured}
-            />
-          }
-        />
-        <Route path="/join" element={<JoinUs settings={settings} links={links} />} />
-        <Route path="/members" element={<Members />} />
-        <Route path="/dashboard" element={<Dashboard onDataChanged={loadPublicData} />} />
-      </Routes>
-    </Layout>
+    <div className="relative min-h-screen">
+      <DynamicBackground />
+      <Layout
+        settings={settings}
+        categories={categories}
+        links={links}
+        selectedCategory={selectedCategory}
+        onSelectCategory={handleSelectCategory}
+      >
+        <Routes>
+          <Route
+            path="/"
+            element={
+              <Home
+                settings={settings}
+                categories={categories}
+                projects={projects}
+                selectedCategory={selectedCategory}
+                isConfigured={isSupabaseConfigured}
+              />
+            }
+          />
+          <Route
+            path="/explore/:slug"
+            element={
+              <Home
+                settings={settings}
+                categories={categories}
+                projects={projects}
+                selectedCategory={selectedCategory}
+                isConfigured={isSupabaseConfigured}
+              />
+            }
+          />
+          <Route path="/join" element={<JoinUs settings={settings} links={links} />} />
+          <Route path="/members" element={<Members />} />
+          <Route path="/dashboard" element={<Dashboard onDataChanged={loadPublicData} />} />
+        </Routes>
+      </Layout>
+    </div>
   )
 }
 
