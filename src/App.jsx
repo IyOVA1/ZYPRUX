@@ -85,7 +85,7 @@ export default function App() {
   return (
     <ThemeProvider>
       <AuthProvider>
-        <BrowserRouter>
+        <BrowserRouter basename="/ZYPRUX">
           <AppShell />
         </BrowserRouter>
       </AuthProvider>
