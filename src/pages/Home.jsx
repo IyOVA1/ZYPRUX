@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
-import { useNavigate, useParams, Link } from 'react-router-dom'
-import { Sparkles, FolderOpen, Play, Compass } from 'lucide-react'
+import { useNavigate, useParams } from 'react-router-dom'
+import { Sparkles, FolderOpen, Compass } from 'lucide-react'
 import ProjectCard from '../components/ProjectCard'
 import ProjectModal from '../components/ProjectModal'
 
@@ -37,7 +37,6 @@ export default function Home({
   const handleOpen = (proj) => navigate(`/explore/${proj.slug}`)
 
   const tagline = settings?.tagline || 'Ideas engineered into experiences.'
-  // Split tagline so the second half can take the gradient (matches reference)
   const taglineParts = tagline.includes(' into ')
     ? tagline.split(/(into\s+)/i)
     : [tagline, '', '']
@@ -55,12 +54,13 @@ export default function Home({
           {taglineParts[1] && (
             <>
               <br className="hidden sm:block" />
-              <span className="zyprux-gradient-text">{taglineParts[1]}{taglineParts[2]}</span>
+              <span className="zyprux-gradient-text">
+                {taglineParts[1]}
+                {taglineParts[2]}
+              </span>
             </>
           )}
-          {!taglineParts[1] && (
-            <span className="zyprux-gradient-text"> {tagline}</span>
-          )}
+          {!taglineParts[1] && <span className="zyprux-gradient-text"> {tagline}</span>}
         </h1>
 
         <p className="mt-5 text-zinc-400 leading-relaxed max-w-xl text-[15px] sm:text-base">
@@ -69,17 +69,6 @@ export default function Home({
         </p>
 
         <div className="mt-8 flex flex-wrap items-center gap-3">
-          <button
-            type="button"
-            className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 hover:bg-white/10 px-5 py-2.5 text-sm font-medium text-zinc-100 transition backdrop-blur-sm"
-            onClick={() => {
-              const el = document.getElementById('projects-section')
-              el?.scrollIntoView({ behavior: 'smooth' })
-            }}
-          >
-            <Play className="w-3.5 h-3.5 fill-current" />
-            View Reel
-          </button>
           <button
             type="button"
             className="inline-flex items-center gap-2 rounded-full border border-zyprux-cyan/40 text-zyprux-cyan hover:bg-zyprux-cyan/10 px-5 py-2.5 text-sm font-medium transition"
@@ -95,9 +84,10 @@ export default function Home({
 
         {!isConfigured && (
           <div className="mt-8 rounded-xl border border-white/10 card-glass p-4 text-xs text-zinc-400">
-            Backend not connected yet. Add <code className="font-mono text-zyprux-cyan">VITE_SUPABASE_URL</code> and{' '}
-            <code className="font-mono text-zyprux-cyan">VITE_SUPABASE_ANON_KEY</code> to connect your database and
-            dashboard.
+            Backend not connected yet. Add{' '}
+            <code className="font-mono text-zyprux-cyan">VITE_SUPABASE_URL</code> and{' '}
+            <code className="font-mono text-zyprux-cyan">VITE_SUPABASE_ANON_KEY</code> to connect
+            your database and dashboard.
           </div>
         )}
       </section>
