@@ -2,102 +2,165 @@
 @tailwind components;
 @tailwind utilities;
 
-@layer base {
-  :root {
-    --zyprux-obsidian: #050508;
-    --zyprux-pink: #FF2E97;
-    --zyprux-purple: #9B51E0;
-    --zyprux-cyan: #38BDF8;
-  }
+:root {
+  --zyprux-base: #050508;
+  --zyprux-pink: #ff2e97;
+  --zyprux-violet: #9b51e0;
+  --zyprux-cyan: #38bdf8;
+  --zyprux-magenta: #e879f9;
+  --mx: 0.5;
+  --my: 0.4;
+  --px: 0;
+  --py: 0;
+}
 
+@layer base {
   html {
     font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
-    background-color: #050508;
   }
 
   body {
-    @apply bg-white text-zinc-900 dark:bg-[#050508] dark:text-zinc-100 transition-colors duration-200 antialiased;
-    overflow-x: hidden;
+    @apply bg-[var(--zyprux-base)] text-zinc-100 antialiased;
+    /* Force dark base so light-mode utilities never fight the design */
+    background-color: var(--zyprux-base);
+    color: #f4f4f5;
+  }
+
+  /* Keep dark class in sync for any remaining dark: utilities */
+  html.dark body {
+    background-color: var(--zyprux-base);
   }
 }
 
-/* Cursor-reactive vivid obsidian background layer */
+/* ── Cursor-reactive ambient layer ─────────────────────────────── */
 .zyprux-bg-layer {
-  --mx: 50%;
-  --my: 40%;
-  --px: 0px;
-  --py: 0px;
-  background-color: #050508;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background: var(--zyprux-base);
 }
 
 .zyprux-bg-layer::before {
   content: '';
   position: absolute;
-  inset: -15%;
+  inset: -20%;
   background:
     radial-gradient(
-      620px circle at var(--mx) var(--my),
+      600px circle at calc(var(--mx) * 100%) calc(var(--my) * 100%),
       rgba(255, 46, 151, 0.22),
-      transparent 60%
+      transparent 55%
     ),
     radial-gradient(
-      520px circle at calc(var(--mx) + 12%) calc(var(--my) - 8%),
+      520px circle at calc((var(--mx) * 0.7 + 0.25) * 100%) calc((var(--my) * 0.8 + 0.15) * 100%),
       rgba(155, 81, 224, 0.18),
-      transparent 62%
+      transparent 50%
     ),
     radial-gradient(
-      560px circle at 82% 22%,
-      rgba(56, 189, 248, 0.14),
-      transparent 65%
+      480px circle at calc((1 - var(--mx)) * 100%) calc((0.9 - var(--my) * 0.6) * 100%),
+      rgba(56, 189, 248, 0.12),
+      transparent 50%
     );
-  filter: blur(24px);
-  will-change: background;
+  transition: opacity 0.4s ease;
 }
 
 .zyprux-bg-layer::after {
   content: '';
   position: absolute;
-  inset: -24px;
-  background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
-  background-size: 24px 24px;
-  transform: translate3d(var(--px), var(--py), 0);
-  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 45%, #000 55%, transparent 100%);
-  mask-image: radial-gradient(ellipse 85% 75% at 50% 45%, #000 55%, transparent 100%);
-  will-change: transform;
+  inset: 0;
+  background-image: radial-gradient(
+    circle at center,
+    rgba(255, 255, 255, 0.07) 1px,
+    transparent 1.2px
+  );
+  background-size: 28px 28px;
+  background-position: calc(var(--px) * 1px) calc(var(--py) * 1px);
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, black 20%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, black 20%, transparent 75%);
+  opacity: 0.55;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .zyprux-bg-layer::before,
   .zyprux-bg-layer::after {
-    transform: none;
-    will-change: auto;
+    transition: none;
   }
 }
 
-/* Studio glass & gradient helpers */
+/* ── Glass surfaces ────────────────────────────────────────────── */
 .glass-panel {
-  background: rgba(14, 14, 22, 0.72);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: rgba(10, 10, 15, 0.55);
+  backdrop-filter: blur(16px) saturate(1.4);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.glass-panel-strong {
+  background: rgba(8, 8, 12, 0.72);
+  backdrop-filter: blur(20px) saturate(1.5);
+  -webkit-backdrop-filter: blur(20px) saturate(1.5);
   border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
+/* ── Gradient text (hero) ──────────────────────────────────────── */
 .zyprux-gradient-text {
-  background: linear-gradient(135deg, #FF2E97, #9B51E0, #38BDF8);
+  background: linear-gradient(
+    105deg,
+    #ff2e97 0%,
+    #e879f9 35%,
+    #9b51e0 55%,
+    #38bdf8 100%
+  );
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
-/* Existing form & button utilities */
+/* ── Form & button overrides ───────────────────────────────────── */
 .input-obsidian {
-  @apply w-full rounded-lg border border-zinc-300 dark:border-zinc-800 bg-white dark:bg-obsidian-900 px-3.5 py-2 text-sm text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-[#FF2E97]/40;
+  @apply w-full rounded-lg border border-zinc-700/80 bg-obsidian-900/80 px-3.5 py-2 text-sm text-zinc-100 placeholder-zinc-500;
+  @apply focus:outline-none focus:ring-2 focus:ring-[rgba(255,46,151,0.35)] focus:border-[rgba(255,46,151,0.4)];
+  backdrop-filter: blur(8px);
 }
 
 .btn-primary {
-  @apply inline-flex items-center justify-center gap-2 rounded-lg bg-zinc-900 text-white dark:bg-gradient-to-r dark:from-[#FF2E97] dark:via-[#9B51E0] dark:to-[#38BDF8] dark:text-white px-4 py-2 text-sm font-medium hover:opacity-90 transition disabled:opacity-50;
+  @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition disabled:opacity-50;
+  background: linear-gradient(135deg, #ff2e97 0%, #9b51e0 100%);
+  color: #fff;
+  box-shadow: 0 0 20px -6px rgba(255, 46, 151, 0.45);
+}
+
+.btn-primary:hover {
+  opacity: 0.92;
+  box-shadow: 0 0 28px -4px rgba(255, 46, 151, 0.55);
 }
 
 .btn-secondary {
-  @apply inline-flex items-center justify-center gap-2 rounded-lg border border-zinc-300 dark:border-zinc-800 bg-transparent px-4 py-2 text-sm font-medium text-zinc-800 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-obsidian-850 transition disabled:opacity-50;
+  @apply inline-flex items-center justify-center gap-2 rounded-lg border border-zinc-700/70 bg-transparent px-4 py-2 text-sm font-medium text-zinc-200 transition disabled:opacity-50;
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 46, 151, 0.35);
+}
+
+/* Active category accent */
+.category-active {
+  background: rgba(255, 46, 151, 0.12);
+  border: 1px solid rgba(255, 46, 151, 0.35);
+  color: #fff;
+  font-weight: 500;
+}
+
+/* Card glass */
+.card-glass {
+  background: rgba(12, 12, 18, 0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.card-glass:hover {
+  border-color: rgba(255, 46, 151, 0.28);
 }

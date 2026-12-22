@@ -78,8 +78,8 @@ export default function Members() {
   if (!isSupabaseConfigured) {
     return (
       <div className="max-w-md mx-auto px-4 py-20 text-center space-y-3">
-        <Lock className="w-8 h-8 mx-auto text-zinc-400" />
-        <h1 className="text-xl font-semibold">Members Portal</h1>
+        <Lock className="w-8 h-8 mx-auto text-zinc-500" />
+        <h1 className="text-xl font-semibold text-zinc-100">Members Portal</h1>
         <p className="text-sm text-zinc-500">
           Connect your Supabase environment variables to enable authentication and the administration dashboard.
         </p>
@@ -89,12 +89,12 @@ export default function Members() {
 
   return (
     <div className="max-w-sm mx-auto px-4 py-20">
-      <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-obsidian-900 p-6 space-y-5">
+      <div className="rounded-2xl glass-panel-strong p-6 space-y-5 border border-white/10">
         <div className="space-y-1.5 text-center">
-          <div className="w-10 h-10 mx-auto rounded-lg bg-zinc-100 dark:bg-obsidian-850 flex items-center justify-center">
-            {initialized ? <Lock className="w-5 h-5" /> : <ShieldCheck className="w-5 h-5" />}
+          <div className="w-10 h-10 mx-auto rounded-lg bg-gradient-to-br from-zyprux-pink/20 to-zyprux-violet/20 border border-white/10 flex items-center justify-center">
+            {initialized ? <Lock className="w-5 h-5 text-zyprux-pink" /> : <ShieldCheck className="w-5 h-5 text-zyprux-cyan" />}
           </div>
-          <h1 className="text-lg font-semibold">
+          <h1 className="text-lg font-semibold text-zinc-100">
             {initialized ? 'Member Sign In' : 'Initialize First Administrator'}
           </h1>
           <p className="text-xs text-zinc-500">
@@ -140,8 +140,8 @@ export default function Members() {
             />
           </div>
 
-          {error && <p className="text-xs text-red-500">{error}</p>}
-          {message && <p className="text-xs text-emerald-500">{message}</p>}
+          {error && <p className="text-xs text-red-400">{error}</p>}
+          {message && <p className="text-xs text-emerald-400">{message}</p>}
 
           <button type="submit" disabled={submitting} className="btn-primary w-full">
             {submitting ? 'Please wait…' : initialized ? 'Sign In' : 'Create Admin Account'}
